@@ -90,6 +90,16 @@ describe('PianoBase', () => {
       expect(screen.queryByText('C5')).not.toBeInTheDocument();
     });
 
+    it('passes a default BPM of 80 to useToneJs', () => {
+      render(<PianoBase />);
+      expect(mockedUseToneJs).toHaveBeenCalledWith(expect.objectContaining({ bpm: 80 }));
+    });
+
+    it('passes a custom BPM to useToneJs', () => {
+      render(<PianoBase bpm={120} />);
+      expect(mockedUseToneJs).toHaveBeenCalledWith(expect.objectContaining({ bpm: 120 }));
+    });
+
     it('applies a custom className', () => {
       render(<PianoBase className="my-custom-piano" />);
       expect(screen.getByTestId('piano-base')).toHaveClass('my-custom-piano');

@@ -33,6 +33,7 @@ export interface PianoBaseProps {
   className?: string;
   renderUI?: (params: RenderUIParams) => React.ReactNode;
   createSynth?: () => SupportedSynthType;
+  bpm?: number;
 }
 
 export type PianoBaseHandle = {
@@ -60,6 +61,7 @@ const PianoBase = forwardRef<PianoBaseHandle, PianoBaseProps>(({
   className,
   renderUI,
   createSynth,
+  bpm = 80,
 }, ref) => {
   const { white, black } = generateNotes(octaves, octave);
 
@@ -82,7 +84,7 @@ const PianoBase = forwardRef<PianoBaseHandle, PianoBaseProps>(({
     durationToMs,
     playArpeggio,
     playChord,
-  } = useToneJs({ bpm: 80, createSynth });
+  } = useToneJs({ bpm, createSynth });
 
   useEffect(() => {
     clearGroupHighlights(0);
